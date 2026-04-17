@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: beautiful-albattani-058213b162-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-046808-coll-ff2281d576594b64af84c8a0737100d0/ # e.g. /infallible-naveen-... beautiful-albattani-058213b162/
+  scaleTargetRef:
+    name: beautiful-albattani-058213b162-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: beautiful-albattani-058213b162-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
